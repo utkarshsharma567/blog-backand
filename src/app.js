@@ -15,13 +15,16 @@ const port = process.env.PORT || 3000;
 connectDB();
 
 //middleware
-
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: [
+      "http://localhost:5173",
+      "https://blog-frontened-kohl.vercel.app",
+    ],
     credentials: true,
-  }),
+  })
 );
+
 app.use(morgan("dev"));
 app.use(express.json());
 app.use(cookieParser());
