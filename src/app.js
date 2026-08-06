@@ -19,6 +19,7 @@ app.use(
   cors({
     origin: [
       "http://localhost:5173",
+      "https://blog-frontened-three.vercel.app",
       "https://blog-frontened-kohl.vercel.app",
     ],
     credentials: true,
