@@ -73,10 +73,11 @@ const login = async (req, res) => {
       expiresIn: "1d",
     });
 
-  res.cookie("token", token, {
-  httpOnly: false,
-  secure: false,
-  sameSite: "lax",
+ res.cookie("token", token, {
+  httpOnly: true,
+  secure: true,
+  sameSite: "none",
+  maxAge: 24 * 60 * 60 * 1000,
 });
 
     res.status(200).json({
@@ -108,7 +109,11 @@ const logout = (req, resp) => {
         message: "User is not logged in",
       });
     }
-    resp.clearCookie("token");
+   resp.clearCookie("token", {
+  httpOnly: true,
+  secure: true,
+  sameSite: "none",
+});
     resp.status(200).json({
       message: "User logged out successfully",
     });
